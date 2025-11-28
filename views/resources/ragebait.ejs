@@ -1,0 +1,171 @@
+<!-- views/resources/ragebait.ejs -->
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <a href="/resources" class="text-purple-600 hover:underline mb-4 inline-block">← Back to Resources</a>
+        
+        <h1 class="text-4xl font-bold mb-4">🔥 Safe Ragebait Generator</h1>
+        <p class="text-gray-600 mb-8">Controversial takes that drive engagement WITHOUT crossing the line</p>
+
+        <!-- Rules for Safe Ragebait -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-xl p-6 mb-8">
+            <h3 class="font-bold text-xl text-red-900 mb-4">⚠️ CRITICAL RULES - Safe Ragebait Only</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-semibold text-green-600 mb-2">✅ SAFE - DO THIS:</h4>
+                    <ul class="space-y-1 text-sm text-gray-700">
+                        <li>✓ Call out bad behaviors (laziness, inconsistency)</li>
+                        <li>✓ Challenge common excuses</li>
+                        <li>✓ Be direct about hard truths</li>
+                        <li>✓ Question industry practices</li>
+                        <li>✓ Share unpopular opinions</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-red-600 mb-2">❌ NEVER DO THIS:</h4>
+                    <ul class="space-y-1 text-sm text-gray-700">
+                        <li>✗ Attack specific people or projects</li>
+                        <li>✗ Target identities (race, gender, religion)</li>
+                        <li>✗ Spread false information</li>
+                        <li>✗ Create unnecessary drama</li>
+                        <li>✗ Punch down at struggling people</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20 Safe Ragebait Examples -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">20+ Safe Ragebait Examples</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <%
+                const ragebaitExamples = [
+  "Some of you claim you're ‘building in silence’ but the truth is you're not building anything. You're just avoiding accountability.",
+  "Web3 didn’t humble you. Your lack of consistency did. Stop blaming the market for results you never worked for.",
+  "Everyone wants the airdrop story, but almost nobody wants the sleepless nights, failed attempts, and embarrassing first tweets. That's why only 1% actually win.",
+  "You keep saying ‘I’ll start tomorrow.’ Bro, you’ve said that for six months. That’s not procrastination — that’s self-sabotage.",
+  "Web3 is not saturated. It's just full of people doing the exact same thing and wondering why they aren’t growing.",
+  "Funny how people complain about ‘no opportunities’ but can’t even stay consistent with something as simple as tweeting once per day.",
+  "Most of you don’t have a skill issue — you have a discipline issue. And no airdrop or bull run will fix that.",
+  "You want to join a team, but you can’t even articulate what value you bring. That’s why you get ignored, not because people ‘don’t support you’.",
+  "The harsh truth is: some of you don’t need a mentor. You need to stop lying to yourself about the effort you’re putting in.",
+  "You call yourself a ‘builder’ because you downloaded Notion. Meanwhile, real builders outwork you silently every single day.",
+  "The algorithm isn’t against you. Your content is just mid. Improve it and you'll see the difference instantly.",
+  "Web3 isn't complicated. People just hate anything that requires patience, practice, and zero instant gratification.",
+  "You’re not stuck — you're comfortable. And comfort has killed more Web3 careers than any bear market ever will.",
+  "Most beginners think they lack knowledge. Nah. You lack courage. You’re scared to start, so you keep consuming content instead of creating it.",
+  "Some of you are still waiting for the ‘perfect time’ to start. Spoiler: it will never come. Start now or stay behind.",
+  "You want to be respected in Web3, but you can’t even respect your own commitments. How does that work?",
+  "If you can tweet every detail about your day, you can tweet one piece of value. Laziness is your only enemy here.",
+  "You won't grow in Web3 because you keep copying everyone else. Originality is rare, and that's why people who have it shine.",
+  "Stop complaining about slow progress. You haven't earned fast progress yet.",
+  "You envy people with results you’re not willing to work for. That’s the whole problem.",
+  "You blame ‘lack of resources’ but ignore that you have free YouTube, free X threads, free tools, and free communities. It’s not resources — it’s priorities.",
+  "If you can watch hours of TikTok, you can learn a Web3 skill. The issue isn't time — it's interest disguised as excuses.",
+  "Some of you need to stop seeking validation and start seeking improvement. The timeline won't save you.",
+  "You want Web3 money but still operate with Web2 mindsets — slow, passive, and waiting to be told what to do.",
+  "The market rewards action-takers, not spectators. Watching people win will NEVER make you win.",
+  "You ask 'is Web3 still worth it?' because you haven't tried long enough to see results. Results require effort, not doubt.",
+  "Stop expecting community support when you’ve contributed nothing back. Web3 is a value exchange, not a charity.",
+  "If you can scroll for hours, you can learn a skill. But scrolling makes you feel busy while actually doing nothing.",
+  "Some of you want to be influencers, but you hate writing, hate consistency, hate engagement, and hate learning. So what exactly do you want?",
+  "Web3 didn't slow down — YOU did. And instead of admitting it, you blame the ecosystem.",
+  "You want opportunities to find you, but opportunities only find people who SHOW they’re ready.",
+  "If your entire Web3 journey is waiting for luck, you're not in Web3 — you're gambling with your future.",
+  "Your biggest problem isn't knowledge. It's the fact that you quit every time things stop being easy.",
+  "Demanding success without effort is wild. Web3 amplifies work ethic, not wishful thinking.",
+  "Stop chasing hype. Chase mastery. Builders who master one skill outperform trend chasers every single time.",
+  "You think you’re ‘early’ but still act late. Consistency is the only cheat code, and you refuse to use it.",
+  "Some of you are waiting for motivation to start. Professionals start even when they feel nothing.",
+  "Your fear of looking stupid is stopping you from becoming great. Web3 rewards learners, not perfectionists.",
+  "If you can’t stay consistent for 30 days, forget about long-term success. You're not serious yet.",
+  "You say you want success, but your actions scream comfort. Life doesn't reward intentions — only execution."
+];
+
+                ragebaitExamples.forEach(rage => { %>
+                    <div class="bg-white p-4 rounded-lg shadow border-l-4 border-red-500 hover:shadow-lg transition">
+                        <p class="text-gray-800 mb-3">"<%= rage %>"</p>
+                        <button onclick="copyText('<%= rage.replace(/'/g, "\\'") %>')" class="text-red-600 text-sm font-semibold hover:underline">
+                            📋 Copy
+                        </button>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- ChatGPT Prompt -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="font-bold text-xl mb-4">🤖 Generate Custom Safe Ragebait</h3>
+            <p class="text-gray-600 mb-4">Tell ChatGPT what's bothering you about Web3, and it will create safe ragebait:</p>
+            
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Generate a SAFE ragebait tweet based on this topic:
+"[What's bothering you about Web3?]"
+
+My niche: <%= user.niche %>
+
+IMPORTANT RULES:
+- No drama or calling out specific people
+- No targeting identities or protected groups
+- No project attacks or FUD
+- No false information
+
+Instead:
+- Be direct and bold
+- Call out bad behaviors (not people)
+- Challenge common excuses
+- Make it punchy and quotable
+- Use conversational tone
+
+Tone: Direct, bold, punchy. Not mean, just honest.</p>
+            </div>
+            
+            <button onclick="copyPrompt()" class="btn-primary">📋 Copy Prompt for ChatGPT</button>
+            
+            <div class="mt-6 bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                <p class="text-sm text-blue-800"><strong>💡 Pro Tip:</strong> Test your ragebait - if it makes you slightly uncomfortable but is 100% true and doesn't attack anyone, it's probably good.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ Copied!';
+        setTimeout(() => btn.innerHTML = originalText, 2000);
+    });
+}
+
+function copyPrompt() {
+    const prompt = `Generate a SAFE ragebait tweet based on this topic:
+"[What's bothering you about Web3?]"
+
+My niche: <%= user.niche %>
+
+IMPORTANT RULES:
+- No drama or calling out specific people
+- No targeting identities or protected groups
+- No project attacks or FUD
+- No false information
+
+Instead:
+- Be direct and bold
+- Call out bad behaviors (not people)
+- Challenge common excuses
+- Make it punchy and quotable
+- Use conversational tone
+
+Tone: Direct, bold, punchy. Not mean, just honest.`;
+    
+    navigator.clipboard.writeText(prompt).then(() => {
+        alert('✅ Prompt copied! Paste into ChatGPT and replace [What\'s bothering you about Web3?] with your topic.');
+    });
+}
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,203 @@
+<!-- views/resources/engagement.ejs -->
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <a href="/resources" class="text-purple-600 hover:underline mb-4 inline-block">← Back to Resources</a>
+        
+        <h1 class="text-4xl font-bold mb-4">🤝 Engagement Farming (The Smart Way)</h1>
+        <p class="text-gray-600 mb-8">Get engagement without looking desperate</p>
+
+        <!-- The Golden Rule -->
+        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-300 rounded-xl p-6 mb-8">
+            <h3 class="font-bold text-xl text-yellow-900 mb-3">⚡ The Golden Rule</h3>
+            <p class="text-gray-800 text-lg"><strong>DON'T farm by posting "engage with me" tweets. That's dead.</strong></p>
+            <p class="text-gray-700 mt-2">Instead: Use questions and conversation starters that feel NATURAL.</p>
+        </div>
+
+        <!-- 3 Farming Formats That Work -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">3 Farming Formats That Work 99% of the Time</h2>
+            
+            <!-- Format 1 -->
+            <div class="bg-white rounded-xl shadow-md p-6 mb-4">
+                <h3 class="font-bold text-lg mb-3 text-purple-600">1. Reply Bait (That Doesn't Look Like Bait)</h3>
+                <p class="text-gray-600 mb-4">Ask genuine questions that people WANT to answer:</p>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-purple-500">
+                        <p class="text-gray-800">"What's that Web3 mistake you'll never repeat again?"</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-purple-500">
+                        <p class="text-gray-800">"What's the hardest part of being in Web3 right now?"</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-purple-500">
+                        <p class="text-gray-800">"If you could restart your Web3 journey, what would you change?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Format 2 -->
+            <div class="bg-white rounded-xl shadow-md p-6 mb-4">
+                <h3 class="font-bold text-lg mb-3 text-blue-600">2. Conversation Starter</h3>
+                <p class="text-gray-600 mb-4">Start a genuine conversation:</p>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500">
+                        <p class="text-gray-800">"Are you bullish or bored this month? I can't lie I'm in between 😭"</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500">
+                        <p class="text-gray-800">"Honest question: How did you make your first $100 in Web3?"</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500">
+                        <p class="text-gray-800">"Real talk: What's your Web3 goal for this week?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Format 3 -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-bold text-lg mb-3 text-green-600">3. Connector Tweet</h3>
+                <p class="text-gray-600 mb-4">Help people network (they'll engage):</p>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-green-500">
+                        <p class="text-gray-800">"If you're a small account trying to grow, reply with your niche. Let's build a circle."</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-green-500">
+                        <p class="text-gray-800">"Small accounts only: introduce yourself below 👇"</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-green-500">
+                        <p class="text-gray-800">"If you haven't gotten a web3 job in the last month, say Hi 👋"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20+ Engagement Farming Examples -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">20+ Ready-to-Use Engagement Tweets</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <%
+                const engagementExamples = [
+                    "What's that Web3 mistake you'll never repeat again?",
+                    "Are you bullish or bored this month?",
+                    "If you're a small account trying to grow, reply with your niche",
+                    "How did you make your first $100 in Web3?",
+                    "What's your Web3 goal for this week?",
+                    "Drop your best Web3 advice in one sentence",
+                    "If you haven't gotten a web3 job in the last month, say Hi 👋",
+                    "Small accounts only: introduce yourself below",
+                    "What's the hardest part of being in Web3 right now?",
+                    "If you could restart your Web3 journey, what would you change?",
+                    "Who's the most underrated person in Web3 you follow?",
+                    "What Web3 skill are you learning right now?",
+                    "Drop your unpopular Web3 opinion below",
+                    "If you're ready to transition into web3, drop your skill in the comments",
+                    "What's one thing you wish you knew before starting in Web3?",
+                    "Reply with your biggest Web3 win this month (big or small)",
+                    "If you're grinding in silence, drop a 👋",
+                    "What motivates you to keep building in Web3?",
+                    "Small accounts: what's your current follower count? Let's connect",
+                    "If you're serious about Web3 in 2025, reply and I'll follow back",
+                    "What's your favorite Web3 project right now and why?",
+                    "Are you a builder, investor, or both? Drop below 👇"
+                ];
+                
+                engagementExamples.forEach(eng => { %>
+                    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+                        <p class="text-gray-800 mb-3">"<%= eng %>"</p>
+                        <button onclick="copyText('<%= eng.replace(/'/g, "\\'") %>')" class="text-purple-600 text-sm font-semibold hover:underline">
+                            📋 Copy
+                        </button>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- Advanced: Job/Opportunity Farming -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="font-bold text-xl mb-4">💼 Advanced: Job/Opportunity Farming</h3>
+            <p class="text-gray-600 mb-4">These get MASSIVE engagement and can lead to real opportunities:</p>
+            
+            <div class="space-y-3">
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-4 rounded-lg">
+                    <p class="text-gray-800 mb-2">"If you're a small account or newbie, nice to meet you ✨ Drop a comment and stick to my account. I'm about to make you money this week."</p>
+                    <span class="text-xs text-purple-600 font-semibold">Gets 100+ replies</span>
+                </div>
+                
+                <div class="bg-gradient-to-r from-green-50 to-teal-50 p-4 rounded-lg">
+                    <p class="text-gray-800 mb-2">"A blockchain reached out and needs top-tier jobbers. If you're a Writer, SMM, CM, Dev, Designer, or Marketer - drop your role below. Reviewing every comment."</p>
+                    <span class="text-xs text-green-600 font-semibold">Professional + helpful vibe</span>
+                </div>
+                
+                <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-4 rounded-lg">
+                    <p class="text-gray-800 mb-2">"How to Become a Millionaire This Year:\n→ Be a Reply Guy\n→ Secure Web3 Jobs\n→ Go Airdrop Hunting\n→ Embrace the Degen Life (NFA)\n\nI'll be guiding all my followers on this journey. Are you joining me?"</p>
+                    <span class="text-xs text-yellow-600 font-semibold">Aspirational + actionable</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ChatGPT Prompt -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="font-bold text-xl mb-4">🤖 Generate Natural Engagement Tweets</h3>
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Create 10 engagement farming tweets that look natural, not desperate.
+
+My niche: <%= user.niche %>
+My username: @<%= user.x_username %>
+
+Requirements:
+- Must feel conversational and relatable
+- NOT like engagement bait ("drop a follow", "RT this")
+- Should be genuine questions or helpful posts
+- Target people who want to connect or learn
+- Include variety (questions, introductions, help offers)
+- Keep each under 280 characters
+
+Formats to use:
+1. Genuine questions about Web3 experiences
+2. "Small account" connector tweets
+3. Skill/niche introduction prompts
+4. Help/value offer posts</p>
+            </div>
+            <button onclick="copyEngagementPrompt()" class="btn-primary">📋 Copy Prompt</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ Copied!';
+        setTimeout(() => btn.innerHTML = originalText, 2000);
+    });
+}
+
+function copyEngagementPrompt() {
+    const prompt = `Create 10 engagement farming tweets that look natural, not desperate.
+
+My niche: <%= user.niche %>
+My username: @<%= user.x_username %>
+
+Requirements:
+- Must feel conversational and relatable
+- NOT like engagement bait ("drop a follow", "RT this")
+- Should be genuine questions or helpful posts
+- Target people who want to connect or learn
+- Include variety (questions, introductions, help offers)
+- Keep each under 280 characters
+
+Formats to use:
+1. Genuine questions about Web3 experiences
+2. "Small account" connector tweets
+3. Skill/niche introduction prompts
+4. Help/value offer posts`;
+    
+    navigator.clipboard.writeText(prompt).then(() => {
+        alert('✅ Prompt copied! Paste into ChatGPT to get 10 natural engagement tweets.');
+    });
+}
+</script>
+
+<%- include('../partials/footer') %>

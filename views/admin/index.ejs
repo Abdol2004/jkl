@@ -1,0 +1,85 @@
+<%- include('../partials/header') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="bg-red-100 border border-red-300 text-red-800 p-4 rounded-lg mb-6">
+            <strong>⚠️ WARNING:</strong> This admin panel has NO AUTHENTICATION! Secure it before production.
+        </div>
+
+        <h1 class="text-4xl font-bold mb-8">Admin Panel</h1>
+
+        <!-- Challenge Control -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-lg mb-4">Challenge Status</h3>
+                <% if (challengeState.challengeActive) { %>
+                    <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold">ACTIVE</span>
+                    <p class="text-sm text-gray-600 mt-2">Started: <%= new Date(challengeState.startDate).toLocaleDateString() %></p>
+                    <form action="/admin/stop" method="POST" class="mt-4">
+                        <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">Stop Challenge</button>
+                    </form>
+                <% } else { %>
+                    <span class="bg-gray-500 text-white px-4 py-2 rounded-full text-sm font-bold">INACTIVE</span>
+                    <form action="/admin/start" method="POST" class="mt-4">
+                        <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">Start Challenge</button>
+                    </form>
+                <% } %>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-lg mb-4">Registration</h3>
+                <% if (challengeState.registrationOpen) { %>
+                    <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold">OPEN</span>
+                <% } else { %>
+                    <span class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold">CLOSED</span>
+                <% } %>
+                <p class="text-sm text-gray-600 mt-2">Users: <%= stats.totalUsers %>/<%= challengeState.maxUsers %></p>
+                <form action="/admin/toggle-registration" method="POST" class="mt-4">
+                    <button type="submit" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600">Toggle Registration</button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-lg mb-4">Actions</h3>
+                <div class="space-y-2">
+                    <a href="/admin/export-csv" class="block bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 text-center">Export CSV</a>
+                    <form action="/admin/reset" method="POST" onsubmit="return confirm('Are you sure? This will delete ALL data!')">
+                        <button type="submit" class="w-full bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Reset Challenge</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="bg-white rounded-xl shadow p-6">
+            <h2 class="text-2xl font-bold mb-4">Registered Users</h2>
+            <table class="w-full">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="px-4 py-3 text-left">User</th>
+                        <th class="px-4 py-3 text-center">Points</th>
+                        <th class="px-4 py-3 text-center">Followers</th>
+                        <th class="px-4 py-3 text-center">Streak</th>
+                        <th class="px-4 py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach(user => { %>
+                        <tr class="border-b">
+                            <td class="px-4 py-3">
+                                <div class="font-bold"><%= user.name %></div>
+                                <div class="text-sm text-gray-500">@<%= user.x_username %></div>
+                            </td>
+                            <td class="px-4 py-3 text-center font-bold"><%= user.points %></td>
+                            <td class="px-4 py-3 text-center"><%= user.current_followers %></td>
+                            <td class="px-4 py-3 text-center"><%= user.streak %></td>
+                            <td class="px-4 py-3 text-center">
+                                <a href="/admin/user/<%= user._id %>" class="text-blue-600 hover:underline text-sm">View</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

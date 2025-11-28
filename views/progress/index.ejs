@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-3xl font-bold mb-6">📊 Your Progress</h1>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-3xl font-bold text-purple-600"><%= stats.totalPoints %></div>
+                <div class="text-sm text-gray-600 mt-1">Total Points</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-3xl font-bold text-green-600">+<%= stats.followersGained %></div>
+                <div class="text-sm text-gray-600 mt-1">Followers Gained</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-3xl font-bold text-blue-600"><%= stats.totalDaysCompleted %></div>
+                <div class="text-sm text-gray-600 mt-1">Days Completed</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-3xl font-bold text-yellow-600"><%= stats.currentStreak %></div>
+                <div class="text-sm text-gray-600 mt-1">Current Streak</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-lg mb-4">Follower Growth</h3>
+                <canvas id="followersChart"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="font-bold text-lg mb-4">Points Per Day</h3>
+                <canvas id="pointsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const progressData = <%- progressData %>;
+
+// Followers Chart
+new Chart(document.getElementById('followersChart'), {
+    type: 'line',
+    data: {
+        labels: progressData.days.map(d => `Day ${d}`),
+        datasets: [{
+            label: 'Followers',
+            data: progressData.followers,
+            borderColor: 'rgb(59, 130, 246)',
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            tension: 0.4
+        }]
+    }
+});
+
+// Points Chart
+new Chart(document.getElementById('pointsChart'), {
+    type: 'bar',
+    data: {
+        labels: progressData.days.map(d => `Day ${d}`),
+        datasets: [{
+            label: 'Points',
+            data: progressData.points,
+            backgroundColor: 'rgba(147, 51, 234, 0.6)',
+            borderColor: 'rgb(147, 51, 234)',
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+<%- include('../partials/footer') %>

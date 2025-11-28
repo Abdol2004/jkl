@@ -1,0 +1,30 @@
+ <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold gradient-text mb-3">JKL Challenge</h3>
+                    <p class="text-gray-600 text-sm">20 days of focused growth in Web3. Transform your X presence and build your network.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/" class="text-gray-600 hover:text-purple-600">Home</a></li>
+                        <li><a href="/leaderboard" class="text-gray-600 hover:text-purple-600">Leaderboard</a></li>
+                        <% if (isLoggedIn) { %>
+                            <li><a href="/dashboard" class="text-gray-600 hover:text-purple-600">Dashboard</a></li>
+                            <li><a href="/resources" class="text-gray-600 hover:text-purple-600">Resources</a></li>
+                        <% } %>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Connect</h4>
+                    <p class="text-gray-600 text-sm mb-2">Built for the Web3 community</p>
+                    <p class="text-xs text-gray-500">&copy; 2025 JKL Challenge. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

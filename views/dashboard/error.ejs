@@ -1,0 +1,31 @@
+<!-- views/error.ejs -->
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8 flex items-center justify-center">
+    <div class="max-w-2xl mx-auto text-center px-4">
+        <div class="bg-white rounded-xl shadow-md p-12">
+            <div class="text-6xl mb-6">⚠️</div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Oops! Something Went Wrong</h1>
+            <p class="text-xl text-gray-600 mb-8">We encountered an error while processing your request.</p>
+            
+            <% if (typeof error !== 'undefined' && error.message) { %>
+                <div class="bg-red-50 border border-red-200 p-4 rounded-lg mb-6 text-left">
+                    <p class="text-sm text-red-800 font-mono"><%= error.message %></p>
+                    <% if (error.stack && process.env.NODE_ENV === 'development') { %>
+                        <pre class="text-xs text-red-700 mt-3 overflow-auto"><%= error.stack %></pre>
+                    <% } %>
+                </div>
+            <% } %>
+            
+            <div class="flex justify-center gap-4">
+                <button onclick="history.back()" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 font-semibold">
+                    Go Back
+                </button>
+                <a href="/" class="btn-primary">Go Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

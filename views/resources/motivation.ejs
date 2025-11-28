@@ -1,0 +1,206 @@
+<!-- views/resources/motivation.ejs -->
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <a href="/resources" class="text-purple-600 hover:underline mb-4 inline-block">← Back to Resources</a>
+        
+        <h1 class="text-4xl font-bold mb-4">💪 Motivation Content</h1>
+        <p class="text-gray-600 mb-8">Powerful motivation for Web3 builders (not the cringe kind)</p>
+
+        <!-- What Makes Good Motivation -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="font-bold text-xl mb-4">✅ What Makes Motivation NOT Cringe</h3>
+            <p class="text-gray-600 mb-4">Most motivational tweets flop because they sound like basic lifestyle quotes. Good motivation must be:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-green-700 mb-2">✅ Good Motivation:</h4>
+                    <ul class="space-y-1 text-sm text-gray-700">
+                        <li>✓ Personal and specific</li>
+                        <li>✓ Raw and honest</li>
+                        <li>✓ Slightly aggressive</li>
+                        <li>✓ Related to Web3 + struggle + growth</li>
+                        <li>✓ Punchy (not 20 lines)</li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-red-700 mb-2">❌ Cringe Motivation:</h4>
+                    <ul class="space-y-1 text-sm text-gray-700">
+                        <li>✗ Generic "rise and grind"</li>
+                        <li>✗ Copy-pasted LinkedIn vibes</li>
+                        <li>✗ Too long and preachy</li>
+                        <li>✗ Not specific to Web3</li>
+                        <li>✗ Sounds fake or forced</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Motivation Styles -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">4 Styles of Good Motivation</h2>
+            
+            <!-- Hard Truth Style -->
+            <div class="bg-white rounded-xl shadow-md p-6 mb-4">
+                <h3 class="font-bold text-lg mb-3">1. Hard Truth Style</h3>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-purple-500">
+                        <p class="text-gray-800">"If you stay consistent for 90 days, Web3 will reward you. The problem is most people quit at day 7."</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-purple-500">
+                        <p class="text-gray-800">"You don't need a team. You need discipline + data + wifi."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Self-Accountability -->
+            <div class="bg-white rounded-xl shadow-md p-6 mb-4">
+                <h3 class="font-bold text-lg mb-3">2. Self-Accountability Style</h3>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500">
+                        <p class="text-gray-800">"Nobody is coming to save you. It's you vs you."</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500">
+                        <p class="text-gray-800">"Stop looking for shortcuts. There aren't any. Just consistent work."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft-Life Motivation -->
+            <div class="bg-white rounded-xl shadow-md p-6 mb-4">
+                <h3 class="font-bold text-lg mb-3">3. Soft-Life Motivation</h3>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-green-500">
+                        <p class="text-gray-800">"If you're still broke today, that is okay. But don't be the same person by December."</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-green-500">
+                        <p class="text-gray-800">"Your timeline won't change your life. Your actions will."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hustler Motivation -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-bold text-lg mb-3">4. Hustler Motivation</h3>
+                <div class="space-y-2">
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-red-500">
+                        <p class="text-gray-800">"Reply more, learn more, show up more. Someone is watching."</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-red-500">
+                        <p class="text-gray-800">"Most people quit early. Don't be most people."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20 Ready-to-Use Motivation Posts -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">20 Ready-to-Use Motivation Posts</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <%
+                const motivationPosts = [
+                    "Nobody is coming to save you. It's you vs you.",
+                    "One tweet per day can change your life.",
+                    "Most people quit early. Don't be most people.",
+                    "Keep showing up even when nobody is watching.",
+                    "You're one connection away from a job.",
+                    "Your consistency will become someone's envy.",
+                    "Struggle now so you can flex later.",
+                    "Discipline >>> motivation",
+                    "You don't need 100 followers. You need 1 opportunity.",
+                    "Be the person you promised to become.",
+                    "Stop waiting for perfect. Start with good enough.",
+                    "Your excuses expire the moment someone with less does more.",
+                    "The market rewards patience, not panic.",
+                    "Small wins compound. Keep stacking them.",
+                    "You're not behind. You're exactly where you need to be.",
+                    "Stop comparing. Your journey is yours alone.",
+                    "Take your Web3 career seriously before someone else does.",
+                    "Every no gets you closer to a yes.",
+                    "Build in silence. Let success make the noise.",
+                    "You didn't come this far to only come this far."
+                ];
+                
+                motivationPosts.forEach(mot => { %>
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg shadow hover:shadow-lg transition">
+                        <p class="text-gray-800 font-medium mb-2">"<%= mot %>"</p>
+                        <button onclick="copyText('<%= mot.replace(/'/g, "\\'") %>')" class="text-purple-600 text-sm font-semibold hover:underline">
+                            📋 Copy
+                        </button>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- Repeat Format (Famous Pattern) -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="font-bold text-xl mb-4">🔄 The Repeat Format (Goes Viral)</h3>
+            <p class="text-gray-600 mb-4">Repeat the same line 30-40 times. It works.</p>
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                <p class="text-sm text-gray-800 font-mono whitespace-pre-wrap">Take your web 3 career seriously.
+Take your web 3 career seriously.
+Take your web 3 career seriously.
+Take your web 3 career seriously.
+Take your web 3 career seriously.
+[...repeat 30+ times]</p>
+            </div>
+            <p class="text-sm text-gray-600">Other examples: "I will be a millionaire in 2025", "Reply to this if you're serious", "Show up every day"</p>
+        </div>
+
+        <!-- ChatGPT Prompt -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="font-bold text-xl mb-4">🤖 Generate Custom Motivation</h3>
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Create a motivational tweet for Web3 builders.
+
+My current situation: [describe where you are]
+What I'm working towards: [describe your goal]
+
+Requirements:
+- Make it bold and punchy
+- Personal but relatable
+- Slightly aggressive (not soft)
+- Related to Web3, consistency, growth
+- Use conversational tone
+- Between 1-3 sentences max
+- NOT cringe or generic
+
+Niche: <%= user.niche %></p>
+            </div>
+            <button onclick="copyMotivationPrompt()" class="btn-primary">📋 Copy Prompt</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        alert('✅ Copied to clipboard!');
+    });
+}
+
+function copyMotivationPrompt() {
+    const prompt = `Create a motivational tweet for Web3 builders.
+
+My current situation: [describe where you are]
+What I'm working towards: [describe your goal]
+
+Requirements:
+- Make it bold and punchy
+- Personal but relatable
+- Slightly aggressive (not soft)
+- Related to Web3, consistency, growth
+- Use conversational tone
+- Between 1-3 sentences max
+- NOT cringe or generic
+
+Niche: <%= user.niche %>`;
+    
+    navigator.clipboard.writeText(prompt).then(() => {
+        alert('✅ Prompt copied! Fill in your situation and paste into ChatGPT.');
+    });
+}
+</script>
+
+<%- include('../partials/footer') %>

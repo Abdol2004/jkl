@@ -1,0 +1,39 @@
+<nav class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <div class="flex items-center">
+                <a href="/" class="text-2xl font-bold gradient-text">JKL Challenge</a>
+                <span class="ml-3 text-sm text-gray-500 hidden sm:inline">Journey • Knowledge • Leverage</span>
+            </div>
+            
+            <% if (isLoggedIn) { %>
+                <div class="flex items-center space-x-6">
+                    <a href="/dashboard" class="text-gray-700 hover:text-purple-600 font-medium">Dashboard</a>
+                    <a href="/leaderboard" class="text-gray-700 hover:text-purple-600 font-medium">Leaderboard</a>
+                    <a href="/resources" class="text-gray-700 hover:text-purple-600 font-medium">Resources</a>
+                    <a href="/progress" class="text-gray-700 hover:text-purple-600 font-medium">Progress</a>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-purple-600">
+                            <span class="font-medium"><%= user.name %></span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block">
+                            <a href="/profile" class="block px-4 py-2 text-gray-700 hover:bg-purple-50">Profile</a>
+                            <a href="/auth/logout" class="block px-4 py-2 text-red-600 hover:bg-red-50">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="flex items-center space-x-4">
+                    <a href="/leaderboard" class="text-gray-700 hover:text-purple-600 font-medium">Leaderboard</a>
+                    <a href="/auth/login" class="text-gray-700 hover:text-purple-600 font-medium">Login</a>
+                    <a href="/auth/register" class="btn-primary">Join Challenge</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</nav>

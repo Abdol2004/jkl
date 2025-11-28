@@ -1,0 +1,180 @@
+<!-- views/resources/inspiration.ejs -->
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <a href="/resources" class="text-purple-600 hover:underline mb-4 inline-block">← Back to Resources</a>
+        
+        <h1 class="text-4xl font-bold mb-4">✨ Inspiration Story Generator</h1>
+        <p class="text-gray-600 mb-8">Turn your personal experiences into viral inspirational content</p>
+
+        <!-- How to Write Viral Inspiration -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="font-bold text-xl mb-4">📝 Formula for Viral Inspiration Stories</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-purple-50 p-4 rounded-lg text-center">
+                    <div class="text-3xl mb-2">🎣</div>
+                    <h4 class="font-bold text-sm mb-1">1. Hook</h4>
+                    <p class="text-xs text-gray-600">Strong opening that stops the scroll</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                    <div class="text-3xl mb-2">💔</div>
+                    <h4 class="font-bold text-sm mb-1">2. Struggle</h4>
+                    <p class="text-xs text-gray-600">The pain, failure, or challenge</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg text-center">
+                    <div class="text-3xl mb-2">💡</div>
+                    <h4 class="font-bold text-sm mb-1">3. Lesson</h4>
+                    <p class="text-xs text-gray-600">What you learned from it</p>
+                </div>
+                <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                    <div class="text-3xl mb-2">🎯</div>
+                    <h4 class="font-bold text-sm mb-1">4. CTA</h4>
+                    <p class="text-xs text-gray-600">Action for readers to take</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 30 Story Topics -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">30 Personal Story Topics</h2>
+            <p class="text-gray-600 mb-6">Pick a topic, write your raw story, then use the ChatGPT prompt below to structure it.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <%
+                const storyTopics = [
+                    "Your first failure", "Why you chose Web3", "Your worst mistake",
+                    "How you overcame fear", "Your first $10 in crypto", "First rejection",
+                    "How you learned consistency", "Why you stopped comparing", "Your turning point",
+                    "What motivates you", "Being broke & grinding", "Your big insecurity",
+                    "Your first win", "A moment you nearly quit", "Your family not understanding you",
+                    "Your first Web3 lesson", "A friend who inspired you", "Building discipline",
+                    "Your daily routine", "How you deal with stress", "How you networked",
+                    "A mistake that cost you", "A win that changed your mindset", "A day you were proud",
+                    "Your first risk", "Your learning phase", "When you found your niche",
+                    "First time someone trusted you", "What you want to achieve", "Your personal mission"
+                ];
+                
+                storyTopics.forEach((topic, index) => { %>
+                    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <p class="font-semibold text-gray-800"><%= index + 1 %>. <%= topic %></p>
+                            <button onclick="selectTopic('<%= topic.replace(/'/g, "\\'") %>')" class="text-blue-600 text-sm font-semibold hover:underline">Use →</button>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- Example Inspiration Post -->
+        <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl p-6 mb-8">
+            <h3 class="font-bold text-lg mb-3">📖 Example: Good Inspiration Story</h3>
+            <div class="bg-white p-4 rounded-lg text-sm text-gray-800 space-y-2">
+                <p><strong>Hook:</strong> I was broke, living in a 1-room apartment, staring at my $23 bank balance.</p>
+                <p><strong>Struggle:</strong> Family thought I was wasting time "playing with internet money." I had no network, no experience, just WiFi and determination.</p>
+                <p><strong>Action:</strong> Replied to 100 tweets daily for 60 days straight. No one noticed. On day 61, someone DM'd me about a gig.</p>
+                <p><strong>Lesson:</strong> That $500 gig led to $5K, then $15K. Consistency compounds invisibly until it explodes.</p>
+                <p><strong>CTA:</strong> If you're day 1-60, keep going. Someone is watching.</p>
+            </div>
+        </div>
+
+        <!-- ChatGPT Prompt -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="font-bold text-xl mb-4">🤖 Generate Your Inspiration Story</h3>
+            <p class="text-gray-600 mb-4">Write your raw story, paste this prompt, and ChatGPT will structure it perfectly:</p>
+            
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Here is my personal story:
+[PASTE YOUR RAW STORY HERE - be honest, raw, unfiltered]
+
+Topic: [e.g., "How I overcame fear", "My first win", "Being broke & grinding"]
+
+Turn this into a viral inspirational tweet with:
+• A punchy hook that stops the scroll
+• Emotional delivery (raw, vulnerable, honest)
+• A clear lesson learned
+• A strong CTA that encourages others
+
+Requirements:
+- Keep it under 280 characters OR make it a 3-5 tweet thread if longer
+- Use conversational Web3 tone
+- Make it personal but relatable
+- Include specific details (numbers, emotions, moments)
+- End with actionable advice
+
+My username: @<%= user.x_username %>
+My niche: <%= user.niche %></p>
+            </div>
+            
+            <button onclick="copyInspirationPrompt()" class="btn-primary">📋 Copy Prompt</button>
+            
+            <div class="mt-6 bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                <h4 class="font-semibold text-blue-900 mb-2">💡 Pro Tips:</h4>
+                <ul class="text-sm text-blue-800 space-y-1">
+                    <li>✓ Write your raw story first - don't filter it</li>
+                    <li>✓ Include specific numbers, dates, emotions</li>
+                    <li>✓ The more vulnerable, the more viral</li>
+                    <li>✓ Focus on the transformation, not just the struggle</li>
+                    <li>✓ Make the lesson actionable for others</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function selectTopic(topic) {
+    const prompt = `Here is my personal story about "${topic}":
+[PASTE YOUR RAW STORY HERE - be honest, raw, unfiltered]
+
+Turn this into a viral inspirational tweet with:
+• A punchy hook that stops the scroll
+• Emotional delivery (raw, vulnerable, honest)
+• A clear lesson learned
+• A strong CTA that encourages others
+
+Requirements:
+- Keep it under 280 characters OR make it a 3-5 tweet thread if longer
+- Use conversational Web3 tone
+- Make it personal but relatable
+- Include specific details (numbers, emotions, moments)
+- End with actionable advice
+
+My username: @<%= user.x_username %>
+My niche: <%= user.niche %>`;
+    
+    navigator.clipboard.writeText(prompt).then(() => {
+        alert(`✅ Prompt for "${topic}" copied!\n\nNow:\n1. Write your raw story\n2. Paste this prompt + your story into ChatGPT\n3. Get your structured tweet!`);
+    });
+}
+
+function copyInspirationPrompt() {
+    const prompt = `Here is my personal story:
+[PASTE YOUR RAW STORY HERE - be honest, raw, unfiltered]
+
+Topic: [e.g., "How I overcame fear", "My first win", "Being broke & grinding"]
+
+Turn this into a viral inspirational tweet with:
+• A punchy hook that stops the scroll
+• Emotional delivery (raw, vulnerable, honest)
+• A clear lesson learned
+• A strong CTA that encourages others
+
+Requirements:
+- Keep it under 280 characters OR make it a 3-5 tweet thread if longer
+- Use conversational Web3 tone
+- Make it personal but relatable
+- Include specific details (numbers, emotions, moments)
+- End with actionable advice
+
+My username: @<%= user.x_username %>
+My niche: <%= user.niche %>`;
+    
+    navigator.clipboard.writeText(prompt).then(() => {
+        alert('✅ Prompt copied! Replace [PASTE YOUR RAW STORY HERE] with your actual story and paste into ChatGPT.');
+    });
+}
+</script>
+
+<%- include('../partials/footer') %>

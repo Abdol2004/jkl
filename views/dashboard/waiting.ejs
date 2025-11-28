@@ -1,0 +1,33 @@
+<!-- views/dashboard/waiting.ejs -->
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <div class="bg-white rounded-xl shadow-md p-12">
+            <div class="text-6xl mb-6">⏳</div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Challenge Hasn't Started Yet</h1>
+            <p class="text-xl text-gray-600 mb-8">The admin will start the 20-day challenge soon. Once started, you'll be able to access your daily tasks here.</p>
+            
+            <div class="bg-yellow-50 border border-yellow-200 p-6 rounded-lg mb-8">
+                <h3 class="font-bold text-yellow-900 mb-3">What to do while waiting:</h3>
+                <ul class="text-left text-yellow-800 space-y-2">
+                    <li>✓ Explore the <a href="/resources" class="underline font-semibold">Resources section</a></li>
+                    <li>✓ Browse <a href="/resources/gm-prompts" class="underline font-semibold">500+ GM prompts</a></li>
+                    <li>✓ Check out <a href="/leaderboard" class="underline font-semibold">the leaderboard</a></li>
+                    <li>✓ Update your <a href="/profile" class="underline font-semibold">profile</a></li>
+                    <li>✓ Get familiar with the content generators</li>
+                </ul>
+            </div>
+
+            <div class="flex justify-center gap-4">
+                <a href="/resources" class="btn-primary">Browse Resources</a>
+                <a href="/profile" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 font-semibold">Edit Profile</a>
+            </div>
+
+            <p class="text-sm text-gray-500 mt-8">You'll receive a notification once the challenge begins!</p>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

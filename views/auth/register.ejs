@@ -1,0 +1,73 @@
+<!-- views/auth/register.ejs -->
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen py-12 px-4">
+    <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-center mb-2">Join the Challenge</h1>
+            <p class="text-center text-gray-600 mb-8"><%= spotsLeft %> spots remaining</p>
+            
+            <% if (error) { %>
+                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-6">
+                    <%= error %>
+                </div>
+            <% } %>
+            
+            <form action="/auth/register" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="John Doe">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">X Username * <span class="font-normal text-gray-500">(without @)</span></label>
+                    <input type="text" name="x_username" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="johndoe">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Secret Key (Password) *</label>
+                    <input type="password" name="secret_key" required minlength="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Minimum 6 characters">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Current Followers Count *</label>
+                    <input type="number" name="initial_followers" required min="0" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="0">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Your Niche *</label>
+                    <select name="niche" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <option value="">Select your niche...</option>
+                        <option value="web3">Web3 General</option>
+                        <option value="farming">Airdrop Farming</option>
+                        <option value="shitposting">Shitposting</option>
+                        <option value="motivation">Motivation</option>
+                        <option value="dev">Developer</option>
+                        <option value="designer">Designer</option>
+                        <option value="growth">Growth/Marketing</option>
+                        <option value="defi">DeFi</option>
+                        <option value="nft">NFT</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Profile Picture (Optional)</label>
+                    <input type="file" name="profile_pic" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <p class="text-xs text-gray-500 mt-1">Max 5MB. Supported: JPG, PNG, GIF</p>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary py-4 text-lg">
+                    Register & Start Challenge
+                </button>
+            </form>
+            
+            <p class="text-center text-gray-600 mt-6">
+                Already registered? <a href="/auth/login" class="text-purple-600 font-semibold hover:underline">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

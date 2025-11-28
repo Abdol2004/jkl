@@ -1,0 +1,110 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="min-h-screen">
+    <!-- Hero Section -->
+    <div class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">JKL Challenge</h1>
+            <p class="text-2xl md:text-3xl mb-4 font-light">Journey • Knowledge • Leverage</p>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">20 days of intensive Web3 growth. Transform your X presence, build your network, and level up your content game.</p>
+            
+            <% if (challengeState.registrationOpen && spotsLeft > 0) { %>
+                <a href="/auth/register" class="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+                    Join Now - <%= spotsLeft %> Spots Left
+                </a>
+            <% } else if (spotsLeft === 0) { %>
+                <div class="inline-block bg-red-500 text-white px-8 py-4 rounded-lg font-bold text-lg">
+                    Challenge Full - 15/15 Participants
+                </div>
+            <% } else { %>
+                <div class="inline-block bg-yellow-500 text-white px-8 py-4 rounded-lg font-bold text-lg">
+                    Registration Closed
+                </div>
+            <% } %>
+            
+            <% if (challengeState.challengeActive) { %>
+                <p class="mt-4 text-sm opacity-75">Challenge in Progress - Ends <%= new Date(challengeState.endDate).toLocaleDateString() %></p>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-xl shadow-md card-hover text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">1</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Register & Get Your Plan</h3>
+                <p class="text-gray-600">Sign up and receive a personalized 20-day content plan tailored to your niche.</p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-xl shadow-md card-hover text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">2</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Complete Daily Tasks</h3>
+                <p class="text-gray-600">Post 4-5 pieces of content daily: GM tweets, threads, ragebait, engagement, and wildcards.</p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-xl shadow-md card-hover text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-purple-600">3</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Track & Compete</h3>
+                <p class="text-gray-600">Watch your progress, climb the leaderboard, and build consistency over 20 days.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="bg-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">What You Get</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="text-purple-600 text-3xl mb-3">📝</div>
+                    <h4 class="font-bold mb-2">500+ Prompts</h4>
+                    <p class="text-sm text-gray-600">GM prompts, thread templates, ragebait ideas, and more</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="text-purple-600 text-3xl mb-3">🎯</div>
+                    <h4 class="font-bold mb-2">Personal Plan</h4>
+                    <p class="text-sm text-gray-600">Unique daily tasks - no two users get the same plan</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="text-purple-600 text-3xl mb-3">📊</div>
+                    <h4 class="font-bold mb-2">Progress Tracking</h4>
+                    <p class="text-sm text-gray-600">Visual charts, follower growth, points, and streaks</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="text-purple-600 text-3xl mb-3">🏆</div>
+                    <h4 class="font-bold mb-2">Leaderboard</h4>
+                    <p class="text-sm text-gray-600">Compete with 14 others and stay motivated</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <% if (challengeState.registrationOpen && spotsLeft > 0) { %>
+    <div class="py-16">
+        <div class="max-w-3xl mx-auto text-center px-4">
+            <h2 class="text-3xl font-bold mb-4">Ready to Transform Your Growth?</h2>
+            <p class="text-xl text-gray-600 mb-8">Join <%= userCount %> participants already in the challenge</p>
+            <a href="/auth/register" class="btn-primary text-lg px-10 py-4 inline-block">
+                Start Your Journey - <%= spotsLeft %> Spots Remaining
+            </a>
+        </div>
+    </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,241 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Success Message -->
+        <% if (typeof success !== 'undefined' && success) { %>
+            <div class="bg-green-50 border border-green-200 text-green-700 px-6 py-4 rounded-lg mb-6">
+                ✅ Daily progress submitted successfully! Keep the streak going!
+            </div>
+        <% } %>
+        
+        <!-- Error Messages -->
+        <% if (typeof error !== 'undefined') { %>
+            <div class="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-lg mb-6">
+                <% if (error === 'minimum_not_met') { %>
+                    ❌ You must post at least 4 tweets to submit!
+                <% } else if (error === 'maximum_exceeded') { %>
+                    ❌ Maximum 5 tweets per day allowed!
+                <% } else { %>
+                    ❌ <%= error %>
+                <% } %>
+            </div>
+        <% } %>
+
+        <!-- Header Stats -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Welcome back, <%= user.name %>! 👋</h1>
+                    <p class="text-gray-600 mt-1">@<%= user.x_username %> • <%= user.niche %></p>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-bold gradient-text"><%= currentDay %>/20</div>
+                    <p class="text-sm text-gray-500"><%= daysLeft %> days left</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-purple-600"><%= user.points %></div>
+                    <div class="text-xs text-gray-600 mt-1">Total Points</div>
+                </div>
+                
+                <div class="bg-blue-50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-blue-600"><%= user.current_followers %></div>
+                    <div class="text-xs text-gray-600 mt-1">Followers</div>
+                </div>
+                
+                <div class="bg-green-50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-green-600">+<%= user.current_followers - user.initial_followers %></div>
+                    <div class="text-xs text-gray-600 mt-1">Gained</div>
+                </div>
+                
+                <div class="bg-yellow-50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-yellow-600"><%= user.streak %></div>
+                    <div class="text-xs text-gray-600 mt-1">Day Streak 🔥</div>
+                </div>
+                
+                <div class="bg-red-50 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-red-600"><%= tweetsCountToday %>/5</div>
+                    <div class="text-xs text-gray-600 mt-1">Tweets Today</div>
+                </div>
+            </div>
+            
+            <!-- Submission Status -->
+            <div class="mt-4">
+                <% if (submissionsToday === 0) { %>
+                    <div class="bg-yellow-50 border border-yellow-200 p-3 rounded-lg text-center">
+                        <span class="text-yellow-800 font-semibold">⏳ You haven't submitted today yet!</span>
+                    </div>
+                <% } else { %>
+                    <div class="bg-green-50 border border-green-200 p-3 rounded-lg text-center">
+                        <span class="text-green-800 font-semibold">✅ Today's submission complete! (<%= tweetsCountToday %> tweets)</span>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Today's Tasks -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Today's Tasks - Day <%= currentDay %></h2>
+                        <% if (needsMinimum && submissionsToday === 0) { %>
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold">Need 4+ posts</span>
+                        <% } else if (submissionsToday > 0) { %>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Submitted ✓</span>
+                        <% } else { %>
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">Ready to submit</span>
+                        <% } %>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <% todayPlan.tasks.forEach((task, index) => { %>
+                            <div class="task-card border-purple-500 bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded"><%= task.type.toUpperCase() %></span>
+                                            <% if (task.required) { %>
+                                                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">REQUIRED</span>
+                                            <% } %>
+                                            <span class="text-purple-600 font-bold text-sm">+<%= task.points %> pts</span>
+                                        </div>
+                                        
+                                        <h3 class="font-bold text-gray-800 mb-1"><%= task.title %></h3>
+                                        <p class="text-gray-600 text-sm mb-2"><%= task.description %></p>
+                                        
+                                        <% if (task.gm_variant) { %>
+                                            <div class="bg-white p-2 rounded mt-2 text-sm italic text-gray-700">
+                                                "<%= task.gm_variant %>"
+                                            </div>
+                                        <% } %>
+                                    </div>
+                                    
+                                    <button onclick="showHint('<%= task.id %>')" class="ml-4 bg-purple-100 hover:bg-purple-200 text-purple-700 px-3 py-2 rounded-lg text-sm font-semibold">
+                                        💡 Hint
+                                    </button>
+                                </div>
+                                
+                                <div id="hint-<%= task.id %>" class="hidden mt-3 bg-white p-3 rounded border-l-4 border-purple-500">
+                                    <p class="text-sm text-gray-700"><%= task.hint %></p>
+                                    <% if (task.type === 'gm') { %>
+                                        <a href="/resources/gm-prompts" class="text-purple-600 text-sm font-semibold hover:underline mt-2 inline-block">→ Browse 500+ GM Prompts</a>
+                                    <% } else if (task.type === 'educate') { %>
+                                        <a href="/resources/education" class="text-purple-600 text-sm font-semibold hover:underline mt-2 inline-block">→ Use Thread Generator</a>
+                                    <% } else if (task.type === 'ragebait') { %>
+                                        <a href="/resources/ragebait" class="text-purple-600 text-sm font-semibold hover:underline mt-2 inline-block">→ Use Ragebait Generator</a>
+                                    <% } else if (task.type === 'engage') { %>
+                                        <a href="/resources/engagement" class="text-purple-600 text-sm font-semibold hover:underline mt-2 inline-block">→ Browse Engagement Ideas</a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                    
+                    <div class="mt-6 bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-900 mb-2">📌 Daily Requirements</h4>
+                        <ul class="text-sm text-blue-800 space-y-1">
+                            <li>✓ Minimum 4 posts (Bonus: +10 points)</li>
+                            <li>✓ Maximum 5 posts</li>
+                            <li>✓ GM tweet before 9 AM</li>
+                            <li>✓ Reply to 50 other GMs (check <a href="https://twitter.com/search?q=gm&f=live" target="_blank" class="underline">GM feed</a>)</li>
+                            <li>✓ Submit all tweet links below</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submission Form -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 sticky top-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <% if (submissionsToday > 0) { %>
+                            Update Today's Progress
+                        <% } else { %>
+                            Submit Today's Progress
+                        <% } %>
+                    </h2>
+                    
+                    <% if (submissionsToday > 0 && todayProgress) { %>
+                        <div class="bg-green-50 border border-green-200 p-3 rounded-lg mb-4 text-sm">
+                            <strong>Already submitted:</strong><br>
+                            <%= todayProgress.tweets_count %> tweets, <%= todayProgress.replies_count %> replies<br>
+                            <span class="text-green-700 font-semibold">+<%= todayProgress.points_earned %> points earned</span>
+                        </div>
+                    <% } %>
+                    
+                    <form action="/dashboard/submit" method="POST" class="space-y-4">
+                        <input type="hidden" name="day_number" value="<%= currentDay %>">
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Tweets Posted *</label>
+                            <input type="number" name="tweets_count" min="4" max="5" required value="<%= todayProgress ? todayProgress.tweets_count : '' %>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <p class="text-xs text-gray-500 mt-1">Min: 4, Max: 5 (counts as 1 submission)</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Replies Made *</label>
+                            <input type="number" name="replies_count" min="0" required value="<%= todayProgress ? todayProgress.replies_count : '' %>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <p class="text-xs text-gray-500 mt-1">GM replies + other engagements</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Quests Completed</label>
+                            <input type="number" name="quests_count" min="0" value="<%= todayProgress ? todayProgress.quests_count : 0 %>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <p class="text-xs text-gray-500 mt-1">+10 points each</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Community Tasks</label>
+                            <input type="number" name="community_tasks_count" min="0" value="<%= todayProgress ? todayProgress.community_tasks_count : 0 %>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <p class="text-xs text-gray-500 mt-1">+3 points each</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Current Followers *</label>
+                            <input type="number" name="followers_count" min="0" required value="<%= user.current_followers %>" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Tweet Links *</label>
+                            <textarea name="tweet_links" rows="4" placeholder="Paste your tweet URLs (one per line)" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"><%= todayProgress && todayProgress.tweet_links ? todayProgress.tweet_links.join('\n') : '' %></textarea>
+                            <p class="text-xs text-gray-500 mt-1">One link per line</p>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary py-3 text-lg">
+                            <% if (submissionsToday > 0) { %>
+                                Update Submission
+                            <% } else { %>
+                                Submit Day <%= currentDay %>
+                            <% } %>
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-3">Quick Links</h3>
+                        <div class="space-y-2">
+                            <a href="/resources" class="block text-purple-600 hover:underline text-sm">📚 Browse All Resources</a>
+                            <a href="/leaderboard" class="block text-purple-600 hover:underline text-sm">🏆 View Leaderboard</a>
+                            <a href="/progress" class="block text-purple-600 hover:underline text-sm">📊 My Progress</a>
+                            <a href="/tasks/day/<%= currentDay %>" class="block text-purple-600 hover:underline text-sm">📝 View Full Tasks</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showHint(taskId) {
+    const hintEl = document.getElementById('hint-' + taskId);
+    hintEl.classList.toggle('hidden');
+}
+</script>
+
+<%- include('../partials/footer') %>

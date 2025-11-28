@@ -1,0 +1,249 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <a href="/resources" class="text-purple-600 hover:underline mb-4 inline-block">← Back to Resources</a>
+        
+        <h1 class="text-4xl font-bold mb-4">📚 Educational Content & Threads</h1>
+        <p class="text-gray-600 mb-8">Create viral threads and educational tweets that provide real value</p>
+
+        <!-- What Makes Educational Content Go Viral -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="font-bold text-xl mb-4">✅ What Makes Educational Content Go Viral</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-semibold text-green-600 mb-2">✅ DO THIS:</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start"><span class="text-green-600 mr-2">✓</span><span>Start with an aggressive hook</span></li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2">✓</span><span>Use simple words (8th grade level)</span></li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2">✓</span><span>Make it skimmable (short sentences)</span></li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2">✓</span><span>Use emotional triggers</span></li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2">✓</span><span>Add clear CTA at the end</span></li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2">✓</span><span>Format like a real Web3 KOL</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-red-600 mb-2">❌ DON'T DO THIS:</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start"><span class="text-red-600 mr-2">✗</span><span>Boring academic titles</span></li>
+                        <li class="flex items-start"><span class="text-red-600 mr-2">✗</span><span>Long, complex sentences</span></li>
+                        <li class="flex items-start"><span class="text-red-600 mr-2">✗</span><span>No clear structure</span></li>
+                        <li class="flex items-start"><span class="text-red-600 mr-2">✗</span><span>Copy-paste from others</span></li>
+                        <li class="flex items-start"><span class="text-red-600 mr-2">✗</span><span>Generic advice without examples</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viral Thread Titles -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-6">🔥 30+ Viral Thread Title Templates</h2>
+            <p class="text-gray-600 mb-6">Use these as inspiration. Pick one, generate the thread with ChatGPT prompt below.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <%
+                const threadTitles = [
+                    "I HACKED X VISIBILITY: How to Make Any Post Go Viral (What the Algorithm Doesn't Want You to Know)",
+                    "I studied the X algorithm for 30 days — Here's the cheatcode",
+                    "Stop chasing followers. Do this instead",
+                    "You're losing opportunities because of these 5 mistakes",
+                    "How I went from ghost account → paid gigs in 6 weeks",
+                    "The hidden Web3 jobs that people gatekeep",
+                    "Why 90% of newcomers fail (and how to be the 10%)",
+                    "The blueprint for going viral as a beginner",
+                    "I audited your X profile. Here's what you're doing wrong",
+                    "The growth formula no one tells you",
+                    "The psychology behind viral tweets",
+                    "How to monetize 1,000 followers (actually)",
+                    "5 Web3 income streams you're sleeping on",
+                    "The reply guy strategy that got me noticed",
+                    "Thread writing secrets from 100K+ impressions",
+                    "How to land your first Web3 gig with zero experience",
+                    "Content calendar that actually works",
+                    "Engagement tactics that feel organic",
+                    "Why your tweets don't go viral (honest breakdown)",
+                    "How to build authority in 90 days",
+                    "The networking playbook for introverts",
+                    "I made $5k in Web3 with zero followers - here's how",
+                    "The truth about Web3 jobs nobody talks about",
+                    "How to write threads that people actually read",
+                    "X algorithm changes you need to know (2025 edition)",
+                    "The Web3 skills that will make you $10k/month",
+                    "How I got my first 1000 followers in 30 days",
+                    "Stop doing these things on X (they kill your reach)",
+                    "The content strategy that tripled my engagement",
+                    "How to turn your X account into income"
+                ];
+                
+                threadTitles.forEach((title, index) => { %>
+                    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition border-l-4 border-purple-500">
+                        <p class="font-semibold text-gray-800 mb-2"><%= title %></p>
+                        <button onclick="generateThread('<%= title.replace(/'/g, "\\'") %>')" class="text-purple-600 text-sm font-semibold hover:underline">
+                            🤖 Generate Thread →
+                        </button>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- ChatGPT Prompts -->
+        <div class="space-y-6 mb-12">
+            <h2 class="text-2xl font-bold">🤖 ChatGPT Prompts for Educational Content</h2>
+            
+            <!-- Prompt 1: Generate Thread from Title -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-bold text-lg mb-3">Prompt 1: Generate Full Thread from Title</h3>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                    <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Create a viral X thread based on this title:
+"[YOUR TITLE HERE]"
+
+My niche: <%= user.niche %>
+My username: @<%= user.x_username %>
+
+Requirements:
+- Hook must be AGGRESSIVE and stop the scroll
+- Use simple, punchy words (no jargon unless explained)
+- Use emotional triggers (curiosity, FOMO, pain points)
+- Make it skimmable with short sentences and line breaks
+- Include specific examples or numbers
+- Add a strong CTA at the end
+- Format like a real Web3 KOL
+- Keep each tweet under 280 characters
+- Make it 8-12 tweets long</p>
+                </div>
+                <button onclick="copyPrompt('thread')" class="btn-primary">📋 Copy Prompt</button>
+            </div>
+
+            <!-- Prompt 2: Generate Multiple Title Options -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-bold text-lg mb-3">Prompt 2: Generate Custom Thread Titles</h3>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                    <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Generate 10 viral thread titles for Web3 content.
+
+My niche: <%= user.niche %>
+Topic: [DESCRIBE YOUR TOPIC]
+
+Requirements:
+- Each title must have a STRONG hook
+- Make them curiosity-driven
+- Use power words (HACKED, SECRET, TRUTH, EXPOSED)
+- Include numbers where possible
+- Make them feel exclusive
+- Target Web3 audience specifically
+
+Format: Just give me the titles, nothing else.</p>
+                </div>
+                <button onclick="copyPrompt('titles')" class="btn-primary">📋 Copy Prompt</button>
+            </div>
+
+            <!-- Prompt 3: Turn Experience into Thread -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-bold text-lg mb-3">Prompt 3: Turn Your Experience into Educational Thread</h3>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                    <p class="text-sm text-gray-700 font-mono whitespace-pre-wrap">Turn my personal experience into a viral educational thread.
+
+My experience:
+[DESCRIBE WHAT YOU LEARNED/DID]
+
+My results:
+[WHAT HAPPENED]
+
+Create an 8-12 tweet thread that:
+- Starts with a hook about the transformation
+- Breaks down the exact steps I took
+- Includes specific mistakes I made
+- Ends with actionable advice
+- Uses conversational Web3 tone
+- Includes my username: @<%= user.x_username %></p>
+                </div>
+                <button onclick="copyPrompt('experience')" class="btn-primary">📋 Copy Prompt</button>
+            </div>
+        </div>
+
+        <!-- Thread Structure Guide -->
+        <div class="bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl p-8">
+            <h2 class="text-2xl font-bold mb-4">📝 Perfect Thread Structure</h2>
+            <div class="space-y-3 text-sm">
+                <p><strong>Tweet 1 (Hook):</strong> Shocking statement or bold claim that stops the scroll</p>
+                <p><strong>Tweet 2 (Problem):</strong> Identify the pain point your audience has</p>
+                <p><strong>Tweets 3-4 (Context):</strong> Brief backstory or why this matters</p>
+                <p><strong>Tweets 5-9 (Value):</strong> The meat - your actual tips/framework/steps</p>
+                <p><strong>Tweet 10 (Summary):</strong> Quick recap of main points</p>
+                <p><strong>Tweet 11 (CTA):</strong> Ask for RT, follow, or engagement</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const prompts = {
+    thread: `Create a viral X thread based on this title:
+"[YOUR TITLE HERE]"
+
+My niche: <%= user.niche %>
+My username: @<%= user.x_username %>
+
+Requirements:
+- Hook must be AGGRESSIVE and stop the scroll
+- Use simple, punchy words (no jargon unless explained)
+- Use emotional triggers (curiosity, FOMO, pain points)
+- Make it skimmable with short sentences and line breaks
+- Include specific examples or numbers
+- Add a strong CTA at the end
+- Format like a real Web3 KOL
+- Keep each tweet under 280 characters
+- Make it 8-12 tweets long`,
+
+    titles: `Generate 10 viral thread titles for Web3 content.
+
+My niche: <%= user.niche %>
+Topic: [DESCRIBE YOUR TOPIC]
+
+Requirements:
+- Each title must have a STRONG hook
+- Make them curiosity-driven
+- Use power words (HACKED, SECRET, TRUTH, EXPOSED)
+- Include numbers where possible
+- Make them feel exclusive
+- Target Web3 audience specifically
+
+Format: Just give me the titles, nothing else.`,
+
+    experience: `Turn my personal experience into a viral educational thread.
+
+My experience:
+[DESCRIBE WHAT YOU LEARNED/DID]
+
+My results:
+[WHAT HAPPENED]
+
+Create an 8-12 tweet thread that:
+- Starts with a hook about the transformation
+- Breaks down the exact steps I took
+- Includes specific mistakes I made
+- Ends with actionable advice
+- Uses conversational Web3 tone
+- Includes my username: @<%= user.x_username %>`
+};
+
+function copyPrompt(type) {
+    navigator.clipboard.writeText(prompts[type]).then(() => {
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ Copied! Paste in ChatGPT';
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+        }, 3000);
+    });
+}
+
+function generateThread(title) {
+    const prompt = prompts.thread.replace('[YOUR TITLE HERE]', title);
+    navigator.clipboard.writeText(prompt).then(() => {
+        alert('✅ Prompt copied! Paste it into ChatGPT to generate your thread.');
+    });
+}
+</script>
+
+<%- include('../partials/footer') %>
